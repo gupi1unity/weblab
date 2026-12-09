@@ -1,12 +1,13 @@
-const h = React.createElement;
-const { useEffect, useRef, useState } = React;
-const API = 'https://jsonplaceholder.typicode.com';
+import { createElement as h, Fragment, useEffect, useRef, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import axios from 'axios';
+
+const api = axios.create({ baseURL: 'https://jsonplaceholder.typicode.com' });
 const PAGE_SIZE = 6;
 
 async function getList(path) {
-  const response = await fetch(API + path);
-  if (!response.ok) throw new Error('Не удалось загрузить данные');
-  return response.json();
+  const { data } = await api.get(path);
+  return data;
 }
 
 function Author({ name }) {
@@ -91,7 +92,7 @@ function App() {
     setPage(1);
   }
 
-  return h(React.Fragment, null,
+  return h(Fragment, null,
     h('div', { className: 'filters' },
       h('label', { className: 'search' },
         h('span', { className: 'magnifier', 'aria-hidden': true }),
@@ -116,4 +117,4 @@ function App() {
       items: data.comments.filter(comment => comment.postId === selected.id), close: () => setSelected(null) }));
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+createRoot(document.getElementById('root')).render(h(App));
