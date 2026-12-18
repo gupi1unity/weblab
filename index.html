@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Поля</title>
+    <link rel="icon" href="data:," />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="container bar">
+        <a class="brand" href="/react">Поля</a>
+        <nav aria-label="Лабораторные работы" hidden>
+          <a href="/react">Публикации</a>
+          <a href="/vue">Задачи</a>
+        </nav>
+        <div class="account" hidden>
+          <span id="username"></span>
+          <button type="button" id="logout">Выйти</button>
+        </div>
+      </div>
+    </header>
+    <p class="container" id="checking" role="status">Проверяем вход…</p>
+    <main class="login" hidden>
+      <h1 id="auth-title">Вход в Поля</h1>
+      <p>Один аккаунт для публикаций и задач.</p>
+      <form id="local-login" hidden>
+        <label>Логин
+          <input name="username" autocomplete="username" required minlength="3" maxlength="32" />
+        </label>
+        <label>Пароль
+          <input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" />
+        </label>
+        <small hidden>От 8 до 128 символов</small>
+        <button type="submit">Войти</button>
+        <button type="button" id="mode">Создать аккаунт</button>
+      </form>
+      <div id="google-login" hidden></div>
+    </main>
+    <p class="container" id="auth-error" role="alert" hidden></p>
+    <main class="container" id="workspace" hidden>
+      <div class="intro">
+        <div class="lab"><span id="framework"></span> · <span id="lab-number"></span></div>
+        <h1 tabindex="-1"></h1>
+      </div>
+      <div id="app"></div>
+      <p id="failure" role="alert" hidden>Не удалось открыть приложение. <a href="">Обновить страницу</a></p>
+    </main>
+  </body>
+</html>
