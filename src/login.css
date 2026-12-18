@@ -1,0 +1,35 @@
+[hidden] { display: none !important; }
+#checking { padding-top: 24px; color: var(--muted); }
+.login {
+  width: min(390px, 90%); margin: clamp(32px, 10vh, 100px) auto 0;
+  padding: clamp(22px, 4vw, 32px); background: white;
+  border: 1px solid var(--line); border-radius: 9px;
+}
+.login h1 { margin: 0; font-size: 1.65rem; }
+.login p { margin: 8px 0 24px; color: var(--muted); font-size: .9rem; }
+.login form, .login label { display: grid; }
+.login form { gap: 16px; }
+.login label { gap: 6px; font-size: .9rem; font-weight: 600; }
+.login input {
+  width: 100%; min-width: 0; padding: 10px 12px;
+  border: 1px solid #ccd1dd; border-radius: 6px; font-size: 1rem; font-weight: 500;
+}
+.login small { color: var(--muted); margin-top: -12px; }
+.login button { min-height: 44px; font-size: .95rem; font-weight: 600; }
+.login button[type="submit"] { background: var(--accent); color: white; border: 0; margin-top: 4px; }
+.login button[type="submit"]:hover { background: #4435ad; }
+#mode { padding: 0; border: 0; min-height: 28px; color: var(--accent); }
+#mode:hover { text-decoration: underline; }
+#auth-error { max-width: 390px; margin: 14px auto; color: #962335; font-size: .92rem; }
+.account { display: flex; align-items: center; gap: 14px; font-size: .9rem; }
+#username { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 24ch; color: var(--muted); }
+#logout { padding: 6px 12px; }
+.bar { gap: 32px; }
+header nav { margin-right: auto; }
+@media (max-width: 44rem) {
+  .bar { flex-wrap: wrap; height: auto; gap: 0; padding-top: 12px; }
+  .brand { margin-bottom: 12px; }
+  .account { margin-bottom: 12px; gap: 8px; }
+  #username { max-width: 34vw; }
+  header nav { order: 1; width: 100%; height: 40px; }
+}
