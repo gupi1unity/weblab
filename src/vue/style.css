@@ -1,0 +1,18 @@
+.filters, li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.switch { display: flex; gap: 8px; }
+.switch button { font-weight: 600; font-size: .9rem; min-height: 44px; }
+.switch button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: #edf7f3; }
+ul { margin: 0; padding: 0; list-style: none; background: white; border: 1px solid var(--line); border-radius: 9px; }
+li { padding: 13px 20px; }
+li + li { border-top: 1px solid var(--line); }
+.task { display: grid; gap: 4px; }
+.task strong::first-letter { text-transform: uppercase; }
+.author { color: var(--muted); font-size: .86rem; }
+.status { color: #885710; font-size: .86rem; font-weight: 600; }
+.done { color: var(--accent); }
+@media (max-width: 44rem) {
+  .filters { align-items: stretch; flex-direction: column; }
+  .switch button { flex: auto; padding: 10px 4px; font-size: .8rem; }
+  select { width: 100%; }
+  li { align-items: flex-start; padding: 15px; flex-direction: column; gap: 8px; }
+}
